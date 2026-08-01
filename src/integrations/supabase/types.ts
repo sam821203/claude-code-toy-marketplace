@@ -445,6 +445,22 @@ export type Database = {
           updated_at: string
         }[]
       }
+      get_user_products: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          color: string
+          created_at: string
+          description: string
+          first_image_url: string
+          id: string
+          leather: string
+          location: string
+          price: number
+          product_name: string
+          stamp: string
+          year_purchased: number
+        }[]
+      }
       get_user_saved_products: {
         Args: Record<PropertyKey, never>
         Returns: {

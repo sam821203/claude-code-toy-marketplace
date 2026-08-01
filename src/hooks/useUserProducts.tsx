@@ -29,27 +29,12 @@ export const useUserProducts = () => {
     }
 
     try {
-      // Fetch products with their first image
       const { data: productsData, error: productsError } = await supabase
-        .from("products")
-        .select(`
-          *,
-          product_images (
-            image_url
-          )
-        `)
-        .eq("user_id", user.id)
-        .order("created_at", { ascending: false });
+        .rpc("get_user_products");
 
       if (productsError) throw productsError;
 
-      // Process products to include first image URL
-      const productsWithImages: ProductWithImage[] = (productsData || []).map(product => ({
-        ...product,
-        first_image_url: product.product_images?.[0]?.image_url
-      }));
-
-      setProducts(productsWithImages);
+      setProducts(productsData || []);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to fetch products");
     } finally {
